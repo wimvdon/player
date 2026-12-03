@@ -93,8 +93,10 @@ app/src/main/res/
   values/strings.xml       All user-visible text (English, the default).
   values-xx/strings.xml    Dutch, French, German, Spanish and Italian. Every string must exist in every language.
 app/src/test/kotlin/       JVM unit tests (mirrors the main package structure).
-scripts/                   Release helpers (Python/Java) with their own tests.
-.github/workflows/         ci.yml (every PR), release.yml (signed releases).
+scripts/                   Release helpers (Python/Java) and the emulator tests
+                           (emulator-flows.sh, emulator_ui.py), with their own tests.
+.github/workflows/         ci.yml (every PR), emulator.yml (started by hand),
+                           release.yml (signed releases).
 ```
 
 ## Conventions
