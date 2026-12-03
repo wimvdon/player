@@ -43,6 +43,12 @@ Every pull request builds a **debug APK**:
 1. Open the pull request → **Checks** → **CI** → scroll to **Artifacts**.
 2. Download `<app>-<version>-debug.apk` and install it like above.
 
+For a change that is hard to judge from unit tests (a gesture, a screen that must survive
+turning the phone), the **Emulator tests** run the app on an Android emulator and keep a
+screenshot of every step. They only run when started: **Actions → Emulator tests → Run
+workflow**, pick the pull request's branch (or ask Claude to start them). The screenshots are on
+the branch `emulator-results/<branch>`, linked as "Results" in the run's summary.
+
 The debug app installs **next to** the released app (it has its own ID ending in `.debug` and
 its own data), so you will see two icons with the same name. Uninstall the debug one when you're
 done testing.
@@ -195,6 +201,9 @@ Apply these once per repository (**Settings**):
      list after CI has run once).
    - Block force pushes.
 
+   Don't add **Android emulator** as a required check: it only runs when started by hand, so
+   every other pull request would wait for it forever.
+
    ⚠️ Branch protection/rulesets on **private** repositories need **GitHub Pro** (or Team).
    On a free account they work only for **public** repositories. Without it, CI still runs and
    shows ✅/❌ on every pull request, but GitHub won't *stop* you merging a red one, so only
@@ -225,7 +234,8 @@ Requirements: JDK 21 and the Android SDK (or Android Studio). Common commands:
 ```sh
 ./gradlew testDebugUnitTest lintDebug                 # what every change must pass (CI builds the APKs)
 ./gradlew assembleRelease                              # minified release build (unsigned without keystore.properties)
-python3 -m unittest discover -s scripts/tests          # tests for the release scripts
+python3 -m unittest discover -s scripts/tests          # tests for the scripts
+bash scripts/emulator-flows.sh                         # emulator tests, with one emulator running (docs/testing.md)
 ./gradlew installDebug                                 # install on a connected phone/emulator
 ```
 

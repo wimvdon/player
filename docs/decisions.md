@@ -2,6 +2,25 @@
 
 Newest first. Add an entry for every notable choice: what was decided, why, and what was rejected.
 
+## 2026-12-03: Emulator tests, started by hand when a change needs them
+
+Bugs that pass every unit test and still fail on the phone (gestures, a screen that loses its state
+when the phone turns) are found at once on an emulator, so Player gets the same check as the other
+apps (`.github/workflows/emulator.yml`, `docs/testing.md`, "Emulator tests"): the debug APK on an
+Android 14 emulator (Pixel 6), walked through with `adb` and `uiautomator` taps from a shell
+script, with a small, tested Python helper. It covers what a person can do without signing in to
+Spotify: the start screen, Settings (setup steps, playlist order, a switch, the debug page, a typed
+Client ID), the theme, rotation, the largest text and Dutch. The screens behind the sign-in are left
+for a later step, because the emulator has no Spotify account; a debug-only demo mode with made-up
+data would be needed first, and was not added (no app code changed). Every step keeps a screenshot,
+and the results are pushed to a branch `emulator-results/<branch>` so they can be read on GitHub
+without downloading anything. The owner chose to run it only by hand (Actions → Run workflow, or a
+session starts it), not on every pull request: a run takes 10 to 15 minutes and most changes don't
+need a device. It is not a required status check. No new dependency: instrumented or Compose UI
+tests were rejected because they need AndroidX Test and Compose test libraries and are harder for
+the owner to read than a page of screenshots. Rejected too: running it on every pull request
+(slower pull requests for changes that don't need it).
+
 ## 2026-11-22: Icons: same padding in every app, white background, white details; colour scheme follows the icon
 
 Part of the owner's new icon family for all his apps (see `DESIGN.md`, "Icons"). For Player: the
