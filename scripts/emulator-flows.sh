@@ -230,7 +230,7 @@ FLOW=debug
 open_settings
 check_scroll_tap open "API calls and cache" --contains
 check_text quota "Spotify calls are allowed." 10
-check_text calls "Recent calls"
+check_text calls "Calls since the app started"
 check_text cache "Cache"
 back
 check_text back-in-settings "Client ID" 10
@@ -290,7 +290,7 @@ check_tap open-settings "Instellingen"
 check_text settings "Je Spotify-app instellen" 10
 check_scroll_tap open-debug "API-oproepen en cache" --contains
 check_text quota "Spotify-oproepen zijn toegestaan." 10
-check_text calls "Recente oproepen"
+check_text calls "Oproepen sinds de start van de app"
 adb shell cmd locale set-app-locales "$PKG" --locales ""
 
 # ================================================================== End of the app flows
