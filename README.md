@@ -18,7 +18,7 @@ app's settings walk you through it, with copy buttons for every value:
 
 1. **Spotify app:** at https://developer.spotify.com/dashboard create an app with the redirect URI,
    the Android package name and the SHA-1 fingerprint shown in Settings → Spotify, and tick
-   Android and Web API. Paste its Client ID into the settings and tap **Connect Spotify**.
+   Android and Web API. Paste its Client ID into Settings → Spotify and tap **Connect Spotify**.
 2. **ListenBrainz (optional):** with an account at https://listenbrainz.org, enter your username
    in Settings → ListenBrainz so songs you've played count as known. To bring your history from
    Last.fm or Spotify (the "Extended streaming history" ZIP you can request at

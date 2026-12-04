@@ -82,7 +82,7 @@ fun CoverArt(
     }
 }
 
-/** A section title inside a screen (Title Small in the primary colour, as in the settings). */
+/** A section title inside a screen (Label Large in the primary colour, as in the settings). */
 @Composable
 fun SectionTitle(
     text: String,
@@ -90,7 +90,7 @@ fun SectionTitle(
 ) {
     Text(
         text = text,
-        style = MaterialTheme.typography.titleSmall,
+        style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.primary,
         modifier = modifier.semantics { heading() },
     )

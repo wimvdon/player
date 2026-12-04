@@ -2,6 +2,25 @@
 
 Newest first. Add an entry for every notable choice: what was decided, why, and what was rejected.
 
+## 2026-12-04: Grouped look and settings as pages
+
+Wim liked the look of another app of his (grouped rounded tiles, bold titles) and asked for it in
+Player, which keeps its own colours, type and icon. Settings rows, the caches and recent calls on
+"API calls and cache" and the artist search results now sit on tiles in `surfaceContainer` with
+20dp outer and 4dp inner corners and 2dp gaps, without divider lines; screen titles are bold; Back
+on a settings page sits in a round container; switches show a check when on. Settings was one
+long page of five sections and is now a short list that opens a page per subject (Spotify,
+ListenBrainz, Playlist, Appearance) plus the row for "API calls and cache". The pages are entries
+of the same small back stack as the other screens (`ui/BackStack.kt`, unit tested), so they
+survive rotation and the app being closed in the background. "Open settings" on the start screen
+opens the Spotify page directly, because connecting Spotify is all a new user can do there. No
+setting was added, removed or renamed; the section label "Troubleshooting" is gone because its
+one row is now a row of the list. No new library: only stable Material 3 components. Details are
+in `docs/design.md`. Rejected: the wide display type for the large settings title (it is kept
+for the generator's question and the counters); the large title on "API calls and cache" (too
+long for it in most languages); tiles for the preview's track rows (they are swiped away and are
+the app's signature chart rows).
+
 ## 2026-12-04: No shared DESIGN.md; this app's decisions stay in this app
 
 `DESIGN.md` was a copy of design rules shared with the sibling apps, and choices made while

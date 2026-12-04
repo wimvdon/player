@@ -21,7 +21,28 @@ react, a morphing loader, a wavy progress bar), dark by default like Spotify.
 - **Type:** Roboto Flex (bundled in `res/font`, SIL Open Font Licence in
   `assets/licenses/`) wide and black for Display and Headline Large: the question on the
   generator, the set's title, the generating title, the counters. Everything else stays Roboto,
-  including app bar titles and Settings' large app bar (Headline Medium).
+  including app bar titles and the large title of a settings page.
+- **Bold titles:** the title of every screen (Title Large: top bars, empty states) is SemiBold. A
+  settings page has a large title that shrinks into the bar on scroll: Roboto SemiBold at the
+  size of Headline Large, not the wide display type, which stays for the big moments above.
+- **Grouped look:** settings and other lists of rows sit on tiles in `surfaceContainer` on the
+  lighter page (`surface`). Tiles that belong together form a group: 20dp outer corners, 4dp
+  corners between tiles, a 2dp gap that shows the page, 16dp side margins. No divider lines.
+  Row titles are Title Medium; section labels are Label Large in `primary`, lined up with the
+  text inside the tiles. The kit is in `ui/theme` (`Tiles.kt`, `SettingsKit.kt`, `TopBars.kt`).
+  It is used by Settings, "API calls and cache" (caches and recent calls) and the artist search
+  results on the generator. The preview's track rows stay full-width chart rows: they are
+  swiped away, and the chart is the app's signature.
+- **Settings:** a short list of five rows in three groups, each with an icon: Spotify (key) and
+  ListenBrainz (history); Playlist (queue) and Appearance (palette); API calls and cache (bug).
+  The Spotify row says whether Spotify is connected. Each of the first four opens a page with the
+  settings of that subject; the list ends with the app name, version and data sources.
+  "Open settings" on the start screen, and wherever Spotify needs connecting again, opens the
+  Spotify page directly, and Back returns to where you were.
+- **Settings controls:** Back on a settings page (and on "API calls and cache") is an arrow in a
+  round container; other top bar icons stay plain. Switches show a check when on. A choice of
+  two or three (playlist order, theme) is a row of connected buttons. "API calls and cache" keeps
+  the small top bar: its title is too long for the large one in most languages.
 - **Wordmark:** the generator's app bar shows "player" in the widest, boldest Roboto Flex next to
   the icon's three bars (`Wordmark`, `BarsLogo`). This is the one app bar title that isn't Title Large: it is the brand
   on the start screen. Child pages keep the normal app bar title.
@@ -39,6 +60,6 @@ react, a morphing loader, a wavy progress bar), dark by default like Spotify.
 - **Send:** a bottom sheet (not a dialog) with the suggested name, a dice that rolls through
   other names (`PlaylistName.alternatives`) and two of them as chips.
 - **Structure:** one top-level screen (the generator, settings in its top app bar), so no
-  navigation bar. Preview, Playlist, Settings and "API calls and cache" are child pages. Generate is
+  navigation bar. Preview, Playlist, Settings (with its pages) and "API calls and cache" are child pages. Generate is
   the screen's one FAB. While a set is generated, the generator shows the generating screen in
   its place (with Cancel).
