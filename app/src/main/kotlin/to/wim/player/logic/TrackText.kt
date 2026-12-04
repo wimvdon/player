@@ -8,7 +8,9 @@ import java.text.Normalizer
  */
 object TrackText {
     private val Diacritics = Regex("\\p{M}+")
-    private val NonWord = Regex("[^a-z0-9 ]+")
+    // Letters and digits of every script stay: an artist written in Cyrillic or Japanese keeps a key of
+    // their own instead of an empty one that all such artists would share.
+    private val NonWord = Regex("[^\\p{L}\\p{N} ]+")
     private val Spaces = Regex("\\s+")
 
     /** Words in a bracket or after " - " that only describe the recording, not the song. */

@@ -73,10 +73,16 @@ class JsonFileCache<T>(
 
     override val size: Int get() = synchronized(lock) { loaded().size }
 
+    // Held while the file is written or deleted, always taken before [lock]: two saves at once
+    // would mix their text in the temp file, and a save must not bring back what clear() removed.
+    private val fileLock = Any()
+
     override fun clear() {
-        synchronized(lock) {
-            entries = mutableMapOf()
-            dirty = false
+        synchronized(fileLock) {
+            synchronized(lock) {
+                entries = mutableMapOf()
+                dirty = false
+            }
             file.delete()
         }
     }
@@ -86,18 +92,20 @@ class JsonFileCache<T>(
 
     /** Saves the cache when it changed. Call off the main thread. */
     fun flush() {
-        val snapshot =
-            synchronized(lock) {
-                if (!dirty) return
-                dirty = false
-                HashMap(entries ?: return)
+        synchronized(fileLock) {
+            val snapshot =
+                synchronized(lock) {
+                    if (!dirty) return
+                    dirty = false
+                    HashMap(entries ?: return)
+                }
+            file.parentFile?.mkdirs()
+            val temp = File(file.parentFile, file.name + ".tmp")
+            temp.writeText(Format.encodeToString(serializer, snapshot))
+            if (!temp.renameTo(file)) {
+                file.delete()
+                temp.renameTo(file)
             }
-        file.parentFile?.mkdirs()
-        val temp = File(file.parentFile, file.name + ".tmp")
-        temp.writeText(Format.encodeToString(serializer, snapshot))
-        if (!temp.renameTo(file)) {
-            file.delete()
-            temp.renameTo(file)
         }
     }
 

@@ -72,7 +72,12 @@ class DebugViewModel(app: Application) : AndroidViewModel(app) {
 
     fun resumeSpotify() = viewModelScope.launch { graph.secrets.clearPause() }
 
-    fun clearCaches() = viewModelScope.launch(Dispatchers.IO) { graph.caches.forEach { (_, cache) -> cache.clear() } }
+    /** Empties the caches and the play history read from ListenBrainz, as PRIVACY.md says. */
+    fun clearCaches() =
+        viewModelScope.launch(Dispatchers.IO) {
+            graph.caches.forEach { (_, cache) -> cache.clear() }
+            graph.history.clear()
+        }
 }
 
 /** API calls (so the Spotify quota use is visible), the caches and the quota pause. */
