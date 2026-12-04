@@ -1,0 +1,74 @@
+OK	start	opens	shows Connect Spotify after 7 s	start-opens.png
+OK	start	explains	shows Player works with your own free Spotify developer key after 6 s	start-explains.png
+OK	start	open-settings	tapped Open settings	start-open-settings.png
+OK	start	settings	shows Set up your Spotify app after 6 s	start-settings.png
+OK	start	back-on-start	shows Connect Spotify after 5 s	start-back-on-start.png
+OK	start	landscape	shows Connect Spotify after 6 s	start-landscape.png
+OK	start	portrait	shows Connect Spotify after 6 s	start-portrait.png
+OK	settings	open-settings	tapped Settings	settings-open-settings.png
+OK	settings	list-spotify	shows Spotify after 5 s	settings-list-spotify.png
+OK	settings	list-listenbrainz	shows ListenBrainz after 5 s	settings-list-listenbrainz.png
+OK	settings	list-playlist	shows Playlist after 5 s	settings-list-playlist.png
+OK	settings	list-appearance	shows Appearance after 5 s	settings-list-appearance.png
+OK	settings	list-debug	shows API calls and cache after 5 s	settings-list-debug.png
+OK	settings	spotify-page	tapped Spotify	settings-spotify-page.png
+OK	settings	title	shows Client ID after 5 s	settings-title.png
+OK	settings	steps-open	shows 1. Sign in to the Spotify developer dashboard after 4 s	settings-steps-open.png
+OK	settings	fold	tapped Set up your Spotify app	settings-fold.png
+OK	settings	steps-hidden	no longer shows 1. Sign in to the Spotify developer dashboard after 5 s	settings-steps-hidden.png
+OK	settings	unfold	tapped Set up your Spotify app	settings-unfold.png
+OK	settings	steps-back	shows 1. Sign in to the Spotify developer dashboard after 4 s	settings-steps-back.png
+OK	settings	playlist-page	tapped Playlist	settings-playlist-page.png
+OK	settings	order-curve-hint	shows Starts and ends calmer after 5 s	settings-order-curve-hint.png
+OK	settings	best-match	tapped Best match	settings-best-match.png
+OK	settings	order-hint-gone	no longer shows Starts and ends calmer after 5 s	settings-order-hint-gone.png
+OK	settings	reopen	tapped Settings	settings-reopen.png
+OK	settings	reopen-playlist	tapped Playlist	settings-reopen-playlist.png
+OK	settings	order-remembered	no longer shows Starts and ends calmer after 4 s	settings-order-remembered.png
+OK	settings	mood-curve	tapped Mood curve	settings-mood-curve.png
+OK	settings	order-curve-back	shows Starts and ends calmer after 5 s	settings-order-curve-back.png
+OK	settings	reccobeats-off	tapped Tempo and energy from ReccoBeats	settings-reccobeats-off.png
+OK	settings	reccobeats-on	tapped Tempo and energy from ReccoBeats	settings-reccobeats-on.png
+OK	settings	landscape-keeps-page	shows Best match after 4 s	settings-landscape-keeps-page.png
+OK	settings	portrait-keeps-page	shows Best match after 5 s	settings-portrait-keeps-page.png
+OK	settings	back-to-list	shows API calls and cache after 4 s	settings-back-to-list.png
+OK	settings	back-to-start	shows Connect Spotify after 4 s	settings-back-to-start.png
+OK	debug	open-settings	tapped Settings	debug-open-settings.png
+OK	debug	open	tapped API calls and cache	debug-open.png
+OK	debug	quota	shows Spotify calls are allowed. after 4 s	debug-quota.png
+OK	debug	calls	shows Calls since the app started after 5 s	debug-calls.png
+OK	debug	cache	shows Cache after 4 s	debug-cache.png
+OK	debug	back-in-settings	shows Appearance after 5 s	debug-back-in-settings.png
+OK	client-id	open-settings	tapped Settings	client-id-open-settings.png
+OK	client-id	open-page	tapped Spotify	client-id-open-page.png
+OK	client-id	focus	tapped Client ID	client-id-focus.png
+OK	client-id	invalid	shows Should be 32 letters and numbers. after 4 s	client-id-invalid.png
+OK	client-id	landscape-keeps-error	shows Should be 32 letters and numbers. after 4 s	client-id-landscape-keeps-error.png
+OK	client-id	landscape-still-settings	shows Client ID after 4 s	client-id-landscape-still-settings.png
+OK	client-id	portrait-keeps-error	shows Should be 32 letters and numbers. after 5 s	client-id-portrait-keeps-error.png
+OK	theme	open-settings	tapped Settings	theme-open-settings.png
+OK	theme	open-page	tapped Appearance	theme-open-page.png
+OK	theme	light	tapped Light	theme-light.png
+OK	theme	light-applied	shows Appearance after 5 s	theme-light-applied.png
+OK	theme	system	tapped System	theme-system.png
+OK	theme	system-light	shows Appearance after 4 s	theme-system-light.png
+OK	theme	system-dark	shows Appearance after 4 s	theme-system-dark.png
+OK	theme	dark	tapped Dark	theme-dark.png
+OK	theme	dark-applied	shows Appearance after 5 s	theme-dark-applied.png
+OK	large-text	opens	shows Connect Spotify after 4 s	large-text-opens.png
+OK	large-text	open-settings	tapped Open settings	large-text-open-settings.png
+OK	large-text	settings	shows Client ID after 4 s	large-text-settings.png
+OK	large-text	open-list	tapped Settings	large-text-open-list.png
+OK	large-text	open-appearance	tapped Appearance	large-text-open-appearance.png
+OK	large-text	theme-light	tapped Light	large-text-theme-light.png
+OK	large-text	theme-dark	tapped Dark	large-text-theme-dark.png
+OK	dutch	opens	shows Koppel Spotify after 4 s	dutch-opens.png
+OK	dutch	explains	shows Player werkt met je eigen gratis Spotify-ontwikkelaarssleutel after 4 s	dutch-explains.png
+OK	dutch	open-settings	tapped Instellingen	dutch-open-settings.png
+OK	dutch	open-spotify	tapped Spotify	dutch-open-spotify.png
+OK	dutch	settings	shows Je Spotify-app instellen after 5 s	dutch-settings.png
+OK	dutch	open-debug	tapped API-oproepen en cache	dutch-open-debug.png
+OK	dutch	quota	shows Spotify-oproepen zijn toegestaan. after 4 s	dutch-quota.png
+OK	dutch	calls	shows Oproepen sinds de start van de app after 5 s	dutch-calls.png
+OK	health	crashes	no crash or freeze in logcat	
+OK	health	running	the app still runs	
