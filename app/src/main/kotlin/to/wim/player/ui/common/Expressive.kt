@@ -74,7 +74,7 @@ import to.wim.player.logic.Blob
 import to.wim.player.ui.theme.WordmarkFamily
 import to.wim.player.ui.theme.rememberReducedMotion
 
-// Player's expressive pieces (DESIGN.md, "This app"): the cookie shape, the bars logo, the wordmark,
+// Player's expressive pieces (see docs/design.md): the cookie shape, the bars logo, the wordmark,
 // the morphing loader, the wavy progress bar, the thick slider, the stepper, the mood line and the record.
 // Decorative motion stops when the phone's animations are off (rememberReducedMotion).
 

@@ -83,7 +83,7 @@ app/src/main/kotlin/<package>/
   engine/                  Generation and queueing over the data interfaces → unit tested.
   data/                    MusicBrainz, ListenBrainz, Spotify Web API, ReccoBeats, stores and caches.
   service/QueueService.kt  Foreground service with the queue notification.
-  ui/theme/                Material 3 theme (Theme.kt, Type.kt) and the shared design kit (see DESIGN.md).
+  ui/theme/                Material 3 theme (Theme.kt, Type.kt) and the design kit.
   ui/common/               Player's own pieces: score bars, covers, and the expressive ones
                            (Expressive.kt: wordmark, bars logo, cookie shape, loader, wavy progress, slider,
                            stepper, mood line, record). Shape maths in logic/Blob.kt.

@@ -50,7 +50,7 @@ private fun TextStyle.display(): TextStyle = copy(fontFamily = DisplayFamily, fo
 /**
  * Material's type scale with Display and Headline Large in [DisplayFamily]. Headline Medium and
  * Small stay Roboto, because the large top app bar (Settings) uses Headline Medium and app bar
- * titles stay calm (DESIGN.md).
+ * titles stay calm.
  */
 val AppTypography =
     Base.copy(
