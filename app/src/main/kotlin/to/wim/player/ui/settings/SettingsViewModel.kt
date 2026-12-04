@@ -5,7 +5,6 @@ import android.content.pm.PackageManager
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.spotify.sdk.android.auth.AuthorizationResponse
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -154,16 +153,6 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
             else -> _signInProblem.value = SignInProblem.FAILED
         }
     }
-
-    /**
-     * Empties every cache (Spotify matches included) and forgets the play history read from
-     * ListenBrainz; the next generation reads everything again.
-     */
-    fun clearCaches() =
-        viewModelScope.launch(Dispatchers.IO) {
-            graph.caches.forEach { (_, cache) -> cache.clear() }
-            graph.history.clear()
-        }
 
     private fun signingFingerprint(app: Application): String =
         runCatching {

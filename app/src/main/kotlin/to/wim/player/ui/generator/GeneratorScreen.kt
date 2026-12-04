@@ -71,6 +71,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
@@ -107,6 +108,8 @@ import to.wim.player.ui.common.SectionTitle
 import to.wim.player.ui.common.WavyProgress
 import to.wim.player.ui.common.Wordmark
 import to.wim.player.ui.theme.AppShapes
+import to.wim.player.ui.theme.Tile
+import to.wim.player.ui.theme.TileDefaults
 import to.wim.player.ui.theme.EmptyState
 import to.wim.player.ui.theme.SkeletonBlock
 import to.wim.player.ui.theme.readableWidth
@@ -117,6 +120,7 @@ import to.wim.player.ui.theme.readableWidth
 fun GeneratorScreen(
     viewModel: MainViewModel,
     onOpenSettings: () -> Unit,
+    onOpenSpotifySetup: () -> Unit,
     onOpenPreview: () -> Unit,
     onOpenQueue: () -> Unit,
 ) {
@@ -161,7 +165,7 @@ fun GeneratorScreen(
                 body = stringResource(R.string.setup_body),
                 modifier = Modifier.padding(padding),
             ) {
-                Button(onClick = onOpenSettings) { Text(openSettingsLabel) }
+                Button(onClick = onOpenSpotifySetup) { Text(openSettingsLabel) }
             }
             return@Scaffold
         }
@@ -569,18 +573,23 @@ private fun ArtistResults(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
-                Card(shape = AppShapes.Item, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+                // A group of tiles, without the group's own side margin: the form already has one.
+                Column(Modifier.clip(TileDefaults.GroupShape), verticalArrangement = Arrangement.spacedBy(TileDefaults.Gap)) {
                     results.value.take(6).forEach { artist ->
-                        ListItem(
-                            headlineContent = { Text(artist.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                            supportingContent =
-                                artist.disambiguation?.let { note ->
-                                    { Text(note, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        Tile {
+                            ListItem(
+                                headlineContent = {
+                                    Text(artist.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 },
-                            trailingContent = { Icon(Icons.Rounded.Add, contentDescription = null) },
-                            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                            modifier = Modifier.clickable { onPick(artist) },
-                        )
+                                supportingContent =
+                                    artist.disambiguation?.let { note ->
+                                        { Text(note, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                                    },
+                                trailingContent = { Icon(Icons.Rounded.Add, contentDescription = null) },
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                                modifier = Modifier.clickable(role = Role.Button) { onPick(artist) },
+                            )
+                        }
                     }
                 }
             }

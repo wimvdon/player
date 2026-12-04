@@ -50,7 +50,7 @@ private fun TextStyle.display(): TextStyle = copy(fontFamily = DisplayFamily, fo
 /**
  * Material's type scale with Display and Headline Large in [DisplayFamily]. Headline Medium and
  * Small stay Roboto, because the large top app bar (Settings) uses Headline Medium and app bar
- * titles stay calm.
+ * titles stay calm. Title Large, the title of every screen, is bold.
  */
 val AppTypography =
     Base.copy(
@@ -58,4 +58,6 @@ val AppTypography =
         displayMedium = Base.displayMedium.display(),
         displaySmall = Base.displaySmall.display(),
         headlineLarge = Base.headlineLarge.display(),
+        // Screen titles (top bars, empty states) are bold.
+        titleLarge = Base.titleLarge.copy(fontWeight = FontWeight.SemiBold),
     )

@@ -8,6 +8,13 @@ import org.junit.Test
 
 class TrackTextTest {
     @Test
+    fun `artists in other scripts keep a key of their own`() {
+        assertEquals("кино", TrackText.artistKey("Кино"))
+        assertEquals("宇多田ヒカル", TrackText.artistKey("宇多田ヒカル"))
+        assertTrue(TrackText.artistKey("Кино") != TrackText.artistKey("Мумий Тролль"))
+    }
+
+    @Test
     fun `normalize drops case, accents and punctuation`() {
         assertEquals("beyonce", TrackText.normalize("Beyoncé"))
         assertEquals("simon and garfunkel", TrackText.normalize("Simon & Garfunkel"))

@@ -108,7 +108,6 @@
     <string name="settings_spotify_steps_title">Configurar tu app de Spotify</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_title">Ajustes</string>
-    <string name="settings_troubleshooting">Solución de problemas</string>
     <string name="setup_title">Conecta Spotify</string>
     <string name="setup_body">Player funciona con tu propia clave de desarrollador gratuita de Spotify. Los ajustes indican dónde conseguirla.</string>
     <string name="sign_in_cancelled">Inicio de sesión cancelado.</string>

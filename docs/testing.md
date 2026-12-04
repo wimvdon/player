@@ -45,12 +45,14 @@ change needs a device (see `CLAUDE.md`). A run takes 10 to 15 minutes. It instal
 `scripts/emulator-flows.sh`, which taps through the app with `adb` and checks what is on screen with
 `uiautomator` (`scripts/emulator_ui.py`, tested in `scripts/tests/`). It checks:
 
-- the start screen of a fresh install ("Connect Spotify" and its explanation), opening Settings,
-  going back, and turning the phone to landscape and back;
-- Settings: the Spotify setup steps fold away and open again; the playlist order (the "Mood
-  curve" hint goes away with "Best match", and the choice is still there after restarting the app);
-  the ReccoBeats switch; the "API calls and cache" page; a Client ID that isn't 32 letters and
-  numbers is refused, also after turning the phone;
+- the start screen of a fresh install ("Connect Spotify" and its explanation), "Open settings"
+  opening the Spotify page, going back, and turning the phone to landscape and back;
+- Settings: the list shows its five rows; on the Spotify page the setup steps fold away and open
+  again; on the Playlist page the order (the "Mood curve" hint goes away with "Best match", and
+  the choice is still there after restarting the app), the ReccoBeats switch, and the page staying
+  open when the phone turns; Back returns to the list and then the start screen; the "API calls
+  and cache" page; a Client ID that isn't 32 letters and numbers is refused, also after turning
+  the phone;
 - the theme: Light, System (following the phone's dark mode, switched on and off) and Dark;
 - the largest font size (the start screen and Settings still work) and Dutch as the app's language;
 - no crash or freeze in the log, and the app still runs at the end.
@@ -111,6 +113,10 @@ without a sign-in on an emulator; these checks are about how it looks on your ow
       "Signed in as …".
 - [ ] **Look:** a fresh install starts dark, with the "player" wordmark and the four
       bars of the icon in the app bar. Settings › Appearance › Light switches to the light colours.
+- [ ] **Settings:** the gear opens a short list (Spotify, ListenBrainz, Playlist, Appearance, API
+      calls and cache), each row with an icon, on rounded tiles. Each row opens its own page with a
+      large bold title and a round Back button. Turn the phone on a page: the page stays. Back
+      returns to the list, Back again to the start screen.
 - [ ] **Generate:** pick 2 artists and 1 genre, 250 tracks (the + and − buttons step by 50 above
       100, by 10 below). The generating screen shows the morphing shape, the wavy bar and the
       steps ticking off; with an empty cache the preview appears in a few minutes, the second time

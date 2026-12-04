@@ -178,6 +178,12 @@ open_settings() {
   check_tap open-settings "Settings"
 }
 
+# open_settings_page NAME: Settings is a short list; this opens the page behind one of its rows.
+open_settings_page() {
+  open_settings
+  check_tap open-page "$1"
+}
+
 # ------------------------------------------------------------------ start (not signed in)
 # A fresh install has no Spotify key yet: the start screen asks to connect.
 FLOW=start
@@ -185,6 +191,7 @@ start_app
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null
 check_text opens "Connect Spotify" 30
 check_text explains "Player works with your own free Spotify developer key"
+# "Open settings" goes straight to the Spotify page, and Back returns to the start screen.
 check_tap open-settings "Open settings"
 check_text settings "Set up your Spotify app" 10
 back
@@ -198,7 +205,14 @@ check_text portrait "Connect Spotify"
 # ------------------------------------------------------------------ settings
 FLOW=settings
 rec_start settings
+# The list of pages, each row with what it opens.
 open_settings
+check_text list-spotify "Spotify" 10
+check_text list-listenbrainz "ListenBrainz"
+check_text list-playlist "Playlist"
+check_text list-appearance "Appearance"
+check_text list-debug "API calls and cache"
+check_tap spotify-page "Spotify"
 check_text title "Client ID" 10
 check_text steps-open "1. Sign in to the Spotify developer dashboard"
 # The steps fold away and open again.
@@ -206,22 +220,31 @@ check_tap fold "Set up your Spotify app" --contains
 check_gone steps-hidden "1. Sign in to the Spotify developer dashboard"
 check_tap unfold "Set up your Spotify app" --contains
 check_text steps-back "1. Sign in to the Spotify developer dashboard"
-# The playlist order: the hint belongs to "Mood curve" only, and the choice is remembered.
-scroll_to "Best match"
+# Back on the list, the Playlist page. The order: the hint belongs to "Mood curve" only, and the
+# choice is remembered.
+back
+check_tap playlist-page "Playlist"
 check_text order-curve-hint "Starts and ends calmer"
 check_tap best-match "Best match"
 check_gone order-hint-gone "Starts and ends calmer"
 rec_stop settings
 start_app
 check_tap reopen "Settings"
-scroll_to "Best match"
+check_tap reopen-playlist "Playlist"
 check_gone order-remembered "Starts and ends calmer" 10
 check_tap mood-curve "Mood curve"
 check_text order-curve-back "Starts and ends calmer"
 # A switch.
 check_scroll_tap reccobeats-off "Tempo and energy from ReccoBeats" --contains
 check_tap reccobeats-on "Tempo and energy from ReccoBeats" --contains
-# Back to the start screen.
+# Turning the phone keeps the page.
+rotate 1
+check_text landscape-keeps-page "Best match" 10
+rotate 0
+check_text portrait-keeps-page "Best match" 10
+# Back to the list, then to the start screen.
+back
+check_text back-to-list "API calls and cache" 10
 back
 check_text back-to-start "Connect Spotify" 10
 
@@ -233,12 +256,12 @@ check_text quota "Spotify calls are allowed." 10
 check_text calls "Calls since the app started"
 check_text cache "Cache"
 back
-check_text back-in-settings "Client ID" 10
+check_text back-in-settings "Appearance" 10
 
 # ------------------------------------------------------------------ a typed Client ID, and rotation
 # A Client ID that isn't 32 letters and numbers is refused on the spot, also after turning the phone.
 FLOW=client-id
-open_settings
+open_settings_page "Spotify"
 check_tap focus "Client ID"
 adb shell input text "abc"
 sleep 1
@@ -252,7 +275,7 @@ check_text portrait-keeps-error "Should be 32 letters and numbers." 10
 # ------------------------------------------------------------------ light, system and dark theme
 # Player starts dark whatever the phone does. "System" follows the phone's dark mode.
 FLOW=theme
-open_settings
+open_settings_page "Appearance"
 check_scroll_tap light "Light"
 check_text light-applied "Appearance"
 check_tap system "System"
@@ -275,6 +298,9 @@ start_app
 check_text opens "Connect Spotify" 20
 check_tap open-settings "Open settings"
 check_text settings "Client ID" 10
+back
+check_tap open-list "Settings"
+check_scroll_tap open-appearance "Appearance"
 check_scroll_tap theme-light "Light"
 check_tap theme-dark "Dark"
 adb shell settings put system font_scale 1.0
@@ -287,7 +313,9 @@ start_app
 check_text opens "Koppel Spotify" 20
 check_text explains "Player werkt met je eigen gratis Spotify-ontwikkelaarssleutel"
 check_tap open-settings "Instellingen"
+check_tap open-spotify "Spotify"
 check_text settings "Je Spotify-app instellen" 10
+back
 check_scroll_tap open-debug "API-oproepen en cache" --contains
 check_text quota "Spotify-oproepen zijn toegestaan." 10
 check_text calls "Oproepen sinds de start van de app"

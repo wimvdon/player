@@ -240,6 +240,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun restoreToPreview(track: Candidate, index: Int) {
         val current = graph.preview.value ?: return
+        // A new set made in the meantime may already hold the track; twice would crash the list.
+        if (current.tracks.any { it.key == track.key }) return
         val list = current.tracks.toMutableList()
         list.add(index.coerceIn(0, list.size), track)
         graph.preview.value = current.copy(tracks = list)

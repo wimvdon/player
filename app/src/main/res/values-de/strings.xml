@@ -108,7 +108,6 @@
     <string name="settings_spotify_steps_title">Deine Spotify-App einrichten</string>
     <string name="settings_theme">Design</string>
     <string name="settings_title">Einstellungen</string>
-    <string name="settings_troubleshooting">Fehlerbehebung</string>
     <string name="setup_title">Spotify verbinden</string>
     <string name="setup_body">Player nutzt deinen eigenen kostenlosen Spotify-Entwicklerschlüssel. Die Einstellungen zeigen, wo du ihn bekommst.</string>
     <string name="sign_in_cancelled">Anmeldung abgebrochen.</string>

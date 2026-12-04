@@ -8,8 +8,10 @@ for each set, with a name Player suggests and the user can change. Each user ent
 Spotify Client ID and, optionally, their ListenBrainz username and token (see `docs/decisions.md`, 2026-11-22).
 
 **Screens** (`ui/`): Generator (start), Preview (swipe to remove, Regenerate, Send to Spotify),
-Playlist (open in Spotify, progress, Stop), Settings (keys and setup steps, playlist order, appearance) and
-"API calls and cache" (debug). `ui/AppNavigation.kt` keeps them as a small back stack.
+Playlist (open in Spotify, progress, Stop), Settings (a list that opens a page each for Spotify,
+ListenBrainz, Playlist and Appearance) and "API calls and cache" (debug). `ui/AppNavigation.kt`
+keeps them as a small back stack; what is on the stack and how it is saved is plain Kotlin in
+`ui/BackStack.kt`.
 
 **How a set is made** (`engine/GenerationEngine.kt`, no Spotify searches; music data comes from
 `data/brainz/BrainzMusic.kt`, which turns names into MusicBrainz IDs and caches every answer):
@@ -106,7 +108,8 @@ scripts/                   Release helpers (Python/Java) and the emulator tests
 - **UI state**: small screens use `rememberSaveable`. When a screen gets real logic or data,
   add a `ViewModel` (`androidx.lifecycle:lifecycle-viewmodel-compose`) that exposes a
   `StateFlow<UiState>` and calls into the plain-Kotlin logic. Record it in `decisions.md`.
-- **Navigation**: five screens in a small back stack (`ui/AppNavigation.kt`), no navigation library.
+- **Navigation**: five screens and the four pages of Settings in a small back stack
+  (`ui/AppNavigation.kt`, logic in `ui/BackStack.kt`), no navigation library.
 - **Persistence**: Jetpack DataStore (version already in the catalog). Wrap it behind a small
   repository interface so logic tests can use a fake. Decide per value whether it is backed up
   (see "Backup" below).
