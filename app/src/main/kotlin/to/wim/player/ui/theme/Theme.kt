@@ -14,7 +14,7 @@ import to.wim.player.data.model.ThemeMode
 // Fallback palette (dynamic color off), from the icon's middle gradient stop #F0243A. Dark is the
 // default: warm near-black surfaces with one vivid red for what you press (like Spotify's
 // one green), amber (tertiary) only where energy and mood are drawn. Light keeps the same roles
-// with a deeper red so text on white stays readable. See DESIGN.md, "This app".
+// with a deeper red so text on white stays readable. See docs/design.md.
 private val LightColors =
     lightColorScheme(
         primary = Color(0xFFBB1B28),

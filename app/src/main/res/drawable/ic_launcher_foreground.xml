@@ -2,7 +2,7 @@
 <!-- Three rounded bars lying on their side, of uneven length like a level meter (and a playlist's
      rows), close together. Gradient from top left to bottom right, #FFA23A → #F0243A → #A0105E,
      on the white background (ic_launcher_background). The group scales the bars so their furthest
-     point is 26.3dp from the middle of the canvas. See DESIGN.md, "This app". -->
+     point is 26.3dp from the middle of the canvas. See docs/design.md. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
